@@ -2333,7 +2333,7 @@ achieve the same result are fine, even encouraged).
  <var>codePoint</var>.
 
  <li>
-  <p>Set <var>count</var> and <var>offset</var> based on the
+  <p>Let <var>count</var> and <var>offset</var> be based on the
   range <var>codePoint</var> is in:
 
   <dl class=switch>
@@ -2352,7 +2352,7 @@ achieve the same result are fine, even encouraged).
   <p>While <var>count</var> is greater than 0:
 
   <ol>
-   <li><p>Set <var>temp</var> to
+   <li><p>Let <var>temp</var> be
    <var>codePoint</var> >> (6 × (<var>count</var> &minus; 1)).
 
    <li><p>Append to <var>bytes</var> 0x80 | (<var>temp</var> &amp; 0x3F).
