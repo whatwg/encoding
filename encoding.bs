@@ -1284,16 +1284,10 @@ implementations should support this API. Other user agents or programming langua
 to use an API suitable to their needs, which might not be this one. [[!WEBIDL]]
 
 <div class=example id=example-textencoder>
- <p>The following example uses the {{TextEncoder}} object to encode
- an array of strings into an
- {{ArrayBuffer}}. The result is a
- {{Uint8Array}} containing the number
- of strings (as a {{Uint32Array}}),
- followed by the length of the first string (as a
- {{Uint32Array}}), the
- <a>UTF-8</a> encoded string data, the length of the second string (as
- a {{Uint32Array}}), the string data,
- and so on.
+ <p>The following example uses {{TextEncoder}} to encode an array of strings into an
+ {{ArrayBuffer}}. The buffer starts with the number of strings. Each string is stored as its byte
+ length followed by its <a>UTF-8</a> encoded bytes. The count and byte lengths are written as
+ big-endian unsigned 32-bit integers.
  <pre><code class=lang-javascript>
 function encodeArrayOfStrings(strings) {
   var encoder, encoded, len, bytes, view, offset;
