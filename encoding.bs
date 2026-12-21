@@ -2,7 +2,6 @@
 Group: WHATWG
 H1: Encoding
 Shortname: encoding
-Text Macro: TWITTER encodings
 Text Macro: LATESTRD 2026-12
 Abstract: The Encoding Standard defines encodings and their JavaScript API.
 Translation: ja https://triple-underscore.github.io/Encoding-ja.html
