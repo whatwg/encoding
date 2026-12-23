@@ -2101,14 +2101,15 @@ constructor steps are:
     <p>If <var>item</var> is <a>end-of-queue</a>:
 
     <ol>
-     <li><p><a for="from I/O queue">Convert</a> <var>output</var> into a byte sequence.
+     <li><p>Let <var>bytes</var> be the result of <a for="from I/O queue">converting</a>
+     <var>output</var> into a byte sequence.
 
      <li>
-      <p>If <var>output</var> <a for=list>is not empty</a>:
+      <p>If <var>bytes</var>'s <a for="byte sequence">length</a> is not 0:
 
       <ol>
-       <li><p>Let <var>chunk</var> be the result of <a>creating a <code>Uint8Array</code> object</a>
-       given <var>output</var> and <var>encoder</var>'s <a>relevant realm</a>.
+       <li><p>Let <var>chunk</var> be the result of <a for=ArrayBufferView>creating</a> a
+       {{Uint8Array}} object from <var>bytes</var> in <var>encoder</var>'s <a>relevant realm</a>.
 
        <li><p><a for=TransformStream>Enqueue</a> <var>chunk</var> into <var>encoder</var>'s
        <a for=GenericTransformStream>transform</a>.
@@ -2173,8 +2174,8 @@ object), runs these steps:
 
   <ol>
    <li>
-    <p>Let <var>chunk</var> be the result of <a>creating a <code>Uint8Array</code> object</a> given
-    « 0xEF, 0xBF, 0xBD » and <var>encoder</var>'s <a>relevant realm</a>.
+    <p>Let <var>chunk</var> be the result of <a for=ArrayBufferView>creating</a> a {{Uint8Array}}
+    object from 0xEF 0xBF 0xBD in <var>encoder</var>'s <a>relevant realm</a>.
 
     <p class=note>This is U+FFFD (�) in <a>UTF-8</a> bytes.
 
