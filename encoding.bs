@@ -1331,7 +1331,7 @@ function encodeArrayOfStrings(strings) {
 function decodeArrayOfStrings(buffer, encoding) {
   var decoder, view, offset, num_strings, strings, len;
 
-  decoder = new TextDecoder(encoding);
+  decoder = new TextDecoder(encoding, { ignoreBOM: true });
   view = new DataView(buffer);
   offset = 0;
   strings = [];
