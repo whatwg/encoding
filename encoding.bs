@@ -105,7 +105,7 @@ bitwise AND by "&amp;", and bitwise OR by "|".
 <hr>
 
 <p>An <dfn id=concept-stream export>I/O queue</dfn> is a type of <a for=/>list</a> with
-<a for=list>items</a> of a particular type (i.e., <a>bytes</a> or <a>scalar values</a>).
+<a for=list>items</a> of a particular type (i.e., <a>bytes</a>, <a>code units</a>, or <a>scalar values</a>).
 <dfn id="end-of-stream" export>End-of-queue</dfn> is a special <a for=list>item</a> that can be
 present in <a for=/>I/O queues</a> of any type and it signifies that there are no more
 <a for=list>items</a> in the queue.
@@ -223,8 +223,8 @@ items, in the given order, before the first item in the queue.
 </div>
 
 <p class=example id=example-tokens>Inserting the bytes « 0xF0, 0x9F » in an I/O queue
-« 0x92 0xA9, <a>end-of-queue</a> », results in an I/O queue
-« 0xF0, 0x9F, 0x92 0xA9, <a>end-of-queue</a> ». The next item to be read would be 0xF0. <!-- 💩 -->
+« 0x92, 0xA9, <a>end-of-queue</a> », results in an I/O queue
+« 0xF0, 0x9F, 0x92, 0xA9, <a>end-of-queue</a> ». The next item to be read would be 0xF0. <!-- 💩 -->
 
 <div algorithm>
 <p>To <dfn for="from I/O queue">convert</dfn> <var>ioQueue</var> (an <a for=/>I/O queue</a>) into
