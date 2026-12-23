@@ -2101,14 +2101,15 @@ constructor steps are:
     <p>If <var>item</var> is <a>end-of-queue</a>:
 
     <ol>
-     <li><p><a for="from I/O queue">Convert</a> <var>output</var> into a byte sequence.
+     <li><p>Let <var>bytes</var> be the result of <a for="from I/O queue">converting</a>
+     <var>output</var> into a byte sequence.
 
      <li>
-      <p>If <var>output</var> <a for=list>is not empty</a>:
+      <p>If <var>bytes</var>'s <a for="byte sequence">length</a> is not 0:
 
       <ol>
        <li><p>Let <var>chunk</var> be the result of <a for=ArrayBufferView>creating</a> a
-       {{Uint8Array}} object from <var>output</var> in <var>encoder</var>'s <a>relevant realm</a>.
+       {{Uint8Array}} object from <var>bytes</var> in <var>encoder</var>'s <a>relevant realm</a>.
 
        <li><p><a for=TransformStream>Enqueue</a> <var>chunk</var> into <var>encoder</var>'s
        <a for=GenericTransformStream>transform</a>.
