@@ -1877,8 +1877,8 @@ constructor steps are:
  <li><p>Set <var>stream</var>'s <a for=TextDecoderCommon>decoder</a> to a new instance of
  <var>encoding</var>'s <a for=/>decoder</a>.
 
- <li><p>Set <var>stream</var>'s <a for=TextDecoderCommon>I/O queue</a> to a new <a for=/>I/O
- queue</a>.
+ <li><p>Set <var>stream</var>'s <a for=TextDecoderCommon>I/O queue</a> to the <a for=/>I/O queue</a>
+ of bytes « <a>end-of-queue</a> ».
 
  <li><p>Let <var>transformAlgorithm</var> be an algorithm which takes a <var>chunk</var> argument
  and runs the <a>decode and enqueue a chunk</a> algorithm with <var>stream</var> and
